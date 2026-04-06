@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravindra Kumar — Healthcare Data & AI Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #050b18;
+      --surface:   #0d1b2e;
+      --card:      #0f2040;
+      --accent1:   #00d4ff;
+      --accent2:   #7c3aed;
+      --accent3:   #10b981;
+      --accent4:   #f59e0b;
+      --text:      #e2e8f0;
+      --muted:     #94a3b8;
+      --border:    rgba(0,212,255,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── CANVAS BACKGROUND ─────────────────────────────── */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── LAYOUT HELPERS ────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { position: relative; z-index: 1; }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(5,11,24,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--accent1); }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0,212,255,0.05);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent1);
+      margin-bottom: 24px;
+      animation: fadeInDown 0.8s ease both;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent3);
+      box-shadow: 0 0 8px var(--accent3);
+      animation: pulse 2s infinite;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 8px;
+      animation: fadeInUp 0.8s 0.1s ease both;
+    }
+    .hero h1 .name-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent1) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--accent1);
+      font-weight: 600;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s 0.2s ease both;
+      letter-spacing: 0.01em;
+    }
+    .hero-description {
+      max-width: 780px;
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      animation: fadeInUp 0.8s 0.3s ease both;
+    }
+    .hero-description strong { color: var(--text); }
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s 0.4s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(0,212,255,0.5);
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+      background: rgba(0,212,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* ─── STATS RIBBON ──────────────────────────────────── */
+    .stats-ribbon {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .stat-item { padding: 8px; }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SECTION HEADERS ───────────────────────────────── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      color: var(--accent2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border-radius: 2px;
+      margin: 16px auto 0;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────── */
+    #about { padding: 100px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .avatar-ring {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      animation: spin 8s linear infinite;
+    }
+    .avatar-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--card), #1a3a6b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      border: 4px solid var(--bg);
+      overflow: hidden;
+    }
+    .avatar-initials {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .floating-badges {
+      position: absolute;
+      inset: 0;
+    }
+    .float-badge {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent1);
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .float-badge:nth-child(1) { top: 10%; right: -30px; animation: float 3s ease-in-out infinite; }
+    .float-badge:nth-child(2) { bottom: 20%; left: -40px; animation: float 3s ease-in-out 1s infinite; }
+    .float-badge:nth-child(3) { top: 60%; right: -50px; animation: float 3s ease-in-out 2s infinite; }
+    .about-text { }
+    .about-text h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.8; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .about-tag {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.2);
+      font-size: 0.8rem;
+      color: var(--accent1);
+      font-weight: 500;
+    }
+
+    /* ─── EXPERTISE CARDS ───────────────────────────────── */
+    #expertise { padding: 100px 0; }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .expertise-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .expertise-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .expertise-card:hover { transform: translateY(-6px); border-color: rgba(0,212,255,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .expertise-card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .icon-blue  { background: rgba(0,212,255,0.12); }
+    .icon-purple{ background: rgba(124,58,237,0.12); }
+    .icon-green { background: rgba(16,185,129,0.12); }
+    .icon-amber { background: rgba(245,158,11,0.12); }
+    .expertise-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .expertise-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ─── TIMELINE / EXPERIENCE ─────────────────────────── */
+    #experience { padding: 100px 0; }
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 14px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent1), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -34px;
+      top: 6px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 16px rgba(0,212,255,0.5);
+    }
+    .timeline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      transition: all 0.3s;
+    }
+    .timeline-card:hover { border-color: rgba(0,212,255,0.35); transform: translateX(6px); }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .timeline-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .timeline-period {
+      padding: 4px 12px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      color: var(--accent1);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .timeline-company { color: var(--accent1); font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+    .timeline-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; }
+    .timeline-achievement {
+      background: rgba(16,185,129,0.07);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-left: 3px solid var(--accent3);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .timeline-achievement strong { color: var(--accent3); }
+
+    /* ─── TECH STACK ────────────────────────────────────── */
+    #tech { padding: 100px 0; }
+    .tech-categories { display: flex; flex-direction: column; gap: 40px; }
+    .tech-category { }
+    .tech-cat-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent2);
+    }
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tech-pill {
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.83rem;
+      color: var(--text);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tech-pill:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+      background: rgba(0,212,255,0.06);
+      transform: translateY(-2px);
+    }
+    .tech-pill.highlight {
+      background: rgba(0,212,255,0.08);
+      border-color: rgba(0,212,255,0.3);
+      color: var(--accent1);
+    }
+
+    /* ─── THOUGHT LEADERSHIP ─────────────────────────────── */
+    #thought-leadership { padding: 100px 0; }
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .leadership-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .leadership-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .leadership-icon {
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+    .leadership-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .leadership-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .leadership-meta {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    /* ─── ACHIEVEMENTS ──────────────────────────────────── */
+    #achievements { padding: 100px 0; }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .achievement-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+    .achievement-card:hover { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.04); transform: translateY(-3px); }
+    .achievement-icon {
+      font-size: 1.8rem;
+      min-width: 44px;
+      line-height: 1;
+    }
+    .achievement-text h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .achievement-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CONTACT ───────────────────────────────────────── */
+    #contact { padding: 100px 0; }
+    .contact-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-card:hover { border-color: var(--accent1); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,212,255,0.15); }
+    .contact-card-icon { font-size: 2rem; line-height: 1; }
+    .contact-card-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .contact-card-value { font-size: 0.9rem; font-weight: 600; color: var(--accent1); }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── ANIMATIONS ────────────────────────────────────── */
+    @keyframes fadeInDown {
+      from { opacity:0; transform:translateY(-20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 8px var(--accent3); }
+      50%      { box-shadow: 0 0 20px var(--accent3); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .timeline { padding-left: 28px; }
+      .timeline::before { left: 8px; }
+      .timeline-dot { left: -28px; }
+      .float-badge { display: none; }
+    }
+
+    /* ─── GLOW ORBS ─────────────────────────────────────── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 600px; height: 600px; background: var(--accent1); top: -200px; left: -200px; }
+    .orb-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -100px; right: -100px; }
+    .orb-3 { width: 400px; height: 400px; background: var(--accent3); top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.07; }
+  </style>
+</head>
+<body>
+
+<!-- Background orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Particle canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ─── NAV ──────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">RK</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#experience">Experience</a>
+    <a href="#tech">Tech Stack</a>
+    <a href="#thought-leadership">Thought Leadership</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for strategic conversations
+    </div>
+    <h1><span class="name-gradient">Ravindra Kumar</span></h1>
+    <div class="hero-subtitle">Healthcare Data &amp; AI Leader · Director, DataOps &amp; Engineering</div>
+    <p class="hero-description">
+      I architect <strong>modern healthcare data platforms</strong> that serve 2M+ lives, lead <strong>AI adoption programs</strong> across multi-EMR ecosystems, and turn complex clinical &amp; operational data into <strong>measurable outcomes</strong>. 18+ years at the intersection of healthcare, data, and technology.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">
+        ✦ Let's Connect
+      </a>
+      <a href="#experience" class="btn btn-outline">
+        View My Journey →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS RIBBON ──────────────────────────────────────── -->
+<section class="stats-ribbon">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="18">0</span><span class="stat-number" style="font-size:1.8rem">+</span>
+        <div class="stat-label">Years in Healthcare IT</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="2">0</span><span class="stat-number" style="font-size:1.8rem">M+</span>
+        <div class="stat-label">Lives on Data Platforms</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-number">$7.5<span style="font-size:1.8rem">M+</span></span>
+        <div class="stat-label">Cost Savings Generated</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="38">0</span><span class="stat-number" style="font-size:1.8rem">+</span>
+        <div class="stat-label">Oncology Clients Onboarded</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="5">0</span><span class="stat-number" style="font-size:1.8rem">K+</span>
+        <div class="stat-label">Newsletter Subscribers</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="3">0</span>
+        <div class="stat-label">Books Published</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">The Person Behind the Platform</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-avatar-wrap reveal">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <span class="avatar-initials">RK</span>
+          </div>
+          <div class="floating-badges">
+            <div class="float-badge">🏥 FHIR / HL7</div>
+            <div class="float-badge">❄️ Snowflake</div>
+            <div class="float-badge">🤖 AI / LLM</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <h3>Healthcare Data &amp; AI Architect Who Delivers</h3>
+        <p>I'm a hands-on data leader with deep roots in healthcare — combining an <strong>MHA</strong>, enterprise data governance expertise, and 18+ years of engineering experience to build platforms that actually move the needle for patients and providers.</p>
+        <p>My work lives at the intersection of <strong>interoperability, AI, and value-based care</strong>. I've led data operations from scrappy startups to multi-million-dollar transformation programs, always staying close to the code and the clinical reality.</p>
+        <p>Outside work: I publish "Data Tales by Ravi," a LinkedIn newsletter with ~5K readers, write books on AI and digital health, and serve on the <strong>HIMSS Global Review Committee</strong>.</p>
+        <div class="about-tags">
+          <span class="about-tag">MHA — WGU</span>
+          <span class="about-tag">B.Tech (IT)</span>
+          <span class="about-tag">HIMSS Global Review Committee</span>
+          <span class="about-tag">Fellow, ACHDM</span>
+          <span class="about-tag">Dallas, TX</span>
+          <span class="about-tag">Author · Speaker · Thought Leader</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERTISE ─────────────────────────────────────────── -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Core Expertise</div>
+      <h2 class="section-title">What I Bring to the Table</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="expertise-grid">
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-blue">🏗️</div>
+        <h3>Healthcare Data &amp; AI Strategy</h3>
+        <p>End-to-end data &amp; AI strategy for value-based care, population health, CINs, and digital health platforms. I architect and operate modern data platforms across multi-EMR, multi-payer ecosystems while leading cross-functional teams.</p>
+      </div>
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-purple">🔗</div>
+        <h3>Interoperability &amp; Health IT</h3>
+        <p>Multi-EMR integration, FHIR/HL7, SMART on FHIR, HIEs, payer/EMR/lab/pharmacy data exchange. Expert in HL7 v2, FHIR R4, CCD/C-CDA, X12 standards and all major clinical data flows.</p>
+      </div>
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-green">🛡️</div>
+        <h3>Data Governance &amp; Quality</h3>
+        <p>Enterprise data governance operating models, data quality frameworks, lineage, standards, and HIPAA regulatory alignment. Built frameworks that achieved ~99.9% data accuracy at scale.</p>
+      </div>
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-amber">🚀</div>
+        <h3>Digital Health Product &amp; Program Management</h3>
+        <p>Roadmaps, stakeholder alignment, SAFe/Agile delivery, provider portals, quality reporting, and patient engagement. Led a CIN platform delivering 40% higher adoption and $3.2M+ new revenue.</p>
+      </div>
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-blue">🤖</div>
+        <h3>AI &amp; LLM Adoption Programs</h3>
+        <p>Build and enforce AI frameworks — RAG-based copilots, LLM automation, data quality rules, and lineage — that improve trust in analytics and automate high-volume operational workflows at health systems and payers.</p>
+      </div>
+
+      <div class="expertise-card reveal">
+        <div class="card-icon icon-purple">📊</div>
+        <h3>Growth, RFPs &amp; Pre-Sales</h3>
+        <p>Technical and strategic partner to sales and executives, shaping go-to-market narratives around data platforms, interoperability, and AI. Lead complex RFPs/RFIs end-to-end with consistently high win rates.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Experience</div>
+      <h2 class="section-title">The Journey So Far</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Director, DataOps &amp; Engineering</div>
+            <div class="timeline-period">Nov 2024 – Present</div>
+          </div>
+          <div class="timeline-company">BuzzClan (Lantern Care) · Dallas, TX</div>
+          <div class="timeline-desc">Leading data operations and platform modernization for Lantern Care, focused on onboarding new oncology and infusion clients onto a unified data and analytics platform. Working closely with Client Success, Implementation, and engineering teams to streamline onboarding, optimize clinical and claims data workflows, and mature data governance practices across value-based care programs.</div>
+          <div class="timeline-achievement">
+            <strong>🎯 Achievement:</strong> Driving go-live for <strong>38+ cancer care and infusion clients</strong> by stabilizing service-desk operations, improving ingestion and transformation processes, and scaling analytics and reporting in partnership with internal and external data engineering teams.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Director, Data Operations &amp; Technology Strategy</div>
+            <div class="timeline-period">Jun 2020 – Nov 2024</div>
+          </div>
+          <div class="timeline-company">Navvis Healthcare · St. Louis, MO</div>
+          <div class="timeline-desc">Owned the evolution of enterprise healthcare data operations and technology strategy across a multi-market value-based care organization. Growing from Technical Account Manager into Director-level roles, I led data aggregation from 30+ partners, enterprise data quality and governance, and the architecture of clinical and claims data flows serving 1M+ patients.</div>
+          <div class="timeline-achievement">
+            <strong>🎯 Achievement:</strong> Consolidated Navvis' data function into a high-reliability operation — <strong>reduced critical incidents by ~70%</strong>, cut operational costs by <strong>~$2.5M annually</strong>, shortened partner integration timelines from <strong>12 weeks to 2 weeks</strong>, and enabled <strong>3× growth</strong> in the provider network while maintaining ~99.9% data accuracy.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Manager, Test &amp; Engineering · Principal Software Engineer · Senior Engineer</div>
+            <div class="timeline-period">Sep 2016 – Jun 2019</div>
+          </div>
+          <div class="timeline-company">Lumeris · St. Louis, MO</div>
+          <div class="timeline-desc">Progressed from senior engineer to manager, leading engineering and quality initiatives underpinning Medicare Advantage plan implementations. Established a Quality Center of Excellence, contributed to an Agile CoE, designed data quality frameworks and automation for population health analytics, and helped architect AWS-based data platforms for claims, ADT, and provider workflows.</div>
+          <div class="timeline-achievement">
+            <strong>🎯 Achievement:</strong> Implemented RPA for pharmacy and medical claims saving approximately <strong>$2.2M annually</strong>. Built an analytics-driven data integrity framework that reduced a critical test cycle from <strong>two weeks to one hour</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Delivery Manager</div>
+            <div class="timeline-period">Oct 2006 – Oct 2016</div>
+          </div>
+          <div class="timeline-company">Tech Mahindra (Americas) Inc. · St. Louis, MO</div>
+          <div class="timeline-desc">10-year career focused on legacy application transformation and managing onsite-offshore delivery models. Built the foundation in enterprise software delivery, stakeholder management, and cross-functional team leadership that carries through everything I do today.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECH STACK ─────────────────────────────────────────── -->
+<section id="tech">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Technology</div>
+      <h2 class="section-title">My Technology Arsenal</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tech-categories">
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Healthcare &amp; Population Health Platforms</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">Epic</span>
+          <span class="tech-pill highlight">Cerner</span>
+          <span class="tech-pill">Allscripts</span>
+          <span class="tech-pill">eClinicalWorks</span>
+          <span class="tech-pill">OpenEMR</span>
+          <span class="tech-pill">Lightbeam</span>
+          <span class="tech-pill">Arcadia</span>
+          <span class="tech-pill">Innovaccer</span>
+          <span class="tech-pill">SMART on FHIR Apps</span>
+        </div>
+      </div>
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Interoperability &amp; Integration</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">FHIR R4</span>
+          <span class="tech-pill highlight">HL7 v2</span>
+          <span class="tech-pill">CCD / C-CDA</span>
+          <span class="tech-pill">X12 (270/271/837)</span>
+          <span class="tech-pill">Healthcare APIs</span>
+          <span class="tech-pill">Integration Engines</span>
+          <span class="tech-pill">ADT / Clinical Feeds</span>
+        </div>
+      </div>
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Data Engineering &amp; Streaming</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">Python</span>
+          <span class="tech-pill highlight">SQL</span>
+          <span class="tech-pill highlight">Apache Spark</span>
+          <span class="tech-pill">Airflow</span>
+          <span class="tech-pill">Mage</span>
+          <span class="tech-pill highlight">dbt</span>
+          <span class="tech-pill">Airbyte</span>
+          <span class="tech-pill highlight">Apache Kafka</span>
+          <span class="tech-pill">Azure Event Hubs</span>
+        </div>
+      </div>
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Cloud &amp; AI Platforms</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">Azure (Data Factory, Synapse, OpenAI)</span>
+          <span class="tech-pill highlight">AWS (Redshift, S3)</span>
+          <span class="tech-pill">GCP (BigQuery)</span>
+          <span class="tech-pill highlight">LangChain</span>
+          <span class="tech-pill highlight">RAG Patterns</span>
+          <span class="tech-pill">LLM Copilots</span>
+          <span class="tech-pill">LLM Automation</span>
+        </div>
+      </div>
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Analytics &amp; BI</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">Power BI</span>
+          <span class="tech-pill highlight">Tableau</span>
+          <span class="tech-pill">Looker</span>
+          <span class="tech-pill">R</span>
+          <span class="tech-pill">Population Health Analytics</span>
+          <span class="tech-pill">Quality Measures</span>
+          <span class="tech-pill">Executive Dashboards</span>
+        </div>
+      </div>
+
+      <div class="tech-category reveal">
+        <div class="tech-cat-title">Databases &amp; Governance Tooling</div>
+        <div class="tech-pills">
+          <span class="tech-pill highlight">Snowflake</span>
+          <span class="tech-pill highlight">BigQuery</span>
+          <span class="tech-pill">PostgreSQL</span>
+          <span class="tech-pill">SQL Server</span>
+          <span class="tech-pill">MongoDB</span>
+          <span class="tech-pill">Redis</span>
+          <span class="tech-pill">Elasticsearch</span>
+          <span class="tech-pill">Great Expectations</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── THOUGHT LEADERSHIP ─────────────────────────────────── -->
+<section id="thought-leadership">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Thought Leadership</div>
+      <h2 class="section-title">Beyond the Day Job</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="leadership-grid">
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">📰</div>
+        <h3>Data Tales by Ravi</h3>
+        <p>LinkedIn newsletter exploring real-world applications of data and AI in healthcare. Honest stories, practical frameworks, and zero buzzword fluff.</p>
+        <div class="leadership-meta">~5,000 Subscribers</div>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">📚</div>
+        <h3>Author · 3 Published Books</h3>
+        <p>Published three books covering data strategy, AI adoption, and digital transformation for healthcare — written for practitioners, not theorists.</p>
+        <div class="leadership-meta">Data Strategy · AI · Digital Health</div>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">🔬</div>
+        <h3>Peer-Reviewed Research</h3>
+        <p>Published research on bias in AI and its impact on human life — contributing to responsible AI discourse at an academic level.</p>
+        <div class="leadership-meta">AI Ethics · Bias in Healthcare AI</div>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">🌐</div>
+        <h3>HIMSS Global Review Committee</h3>
+        <p>Active member shaping standards and perspectives in global health informatics — contributing to the field beyond my organization's walls.</p>
+        <div class="leadership-meta">Global Health Informatics Standards</div>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">🏆</div>
+        <h3>Fellow, ACHDM</h3>
+        <p>Fellow of the American College of Healthcare Data Management — recognized for sustained excellence and contribution to healthcare data management.</p>
+        <div class="leadership-meta">American College of Healthcare Data Management</div>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-icon">🎤</div>
+        <h3>Speaker &amp; Conference Contributor</h3>
+        <p>Speak, review, and participate in multiple data and AI conferences, sharing practical perspectives on healthcare data platforms, interoperability, and AI adoption.</p>
+        <div class="leadership-meta">Healthcare · Data · AI Conferences</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── ACHIEVEMENTS ───────────────────────────────────────── -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Impact</div>
+      <h2 class="section-title">Numbers That Matter</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">⚡</div>
+        <div class="achievement-text">
+          <h4>70% Fewer Critical Incidents</h4>
+          <p>Standardized integration frameworks and automated quality controls at Navvis reduced critical incidents by ~70%.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">💰</div>
+        <div class="achievement-text">
+          <h4>$2.5M Annual Cost Savings</h4>
+          <p>Operational cost reduction through platform modernization and intelligent automation at Navvis Healthcare.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🚀</div>
+        <div class="achievement-text">
+          <h4>12 Weeks → 2 Weeks</h4>
+          <p>Partner integration timelines slashed 6× while simultaneously scaling the provider network 3×.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">✅</div>
+        <div class="achievement-text">
+          <h4>~99.9% Data Accuracy</h4>
+          <p>Maintained near-perfect data accuracy and system availability across 1M+ patient records.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">📈</div>
+        <div class="achievement-text">
+          <h4>$3.2M+ New Revenue</h4>
+          <p>CIN digital health platform delivered 40% higher adoption, 60% faster integrations, 85% satisfaction.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🤖</div>
+        <div class="achievement-text">
+          <h4>$2.2M/yr in RPA Savings</h4>
+          <p>Implemented RPA automation for pharmacy and medical claims processing at Lumeris.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">⏱️</div>
+        <div class="achievement-text">
+          <h4>2 Weeks → 1 Hour</h4>
+          <p>Analytics-driven data integrity framework cut a critical test cycle by 99.3% — from two weeks to one hour.</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🏥</div>
+        <div class="achievement-text">
+          <h4>38+ Cancer Clients Onboarded</h4>
+          <p>Leading go-live for oncology and infusion clients on a unified data and analytics platform at Lantern Care.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let's Build Something That Matters</h2>
+        <div class="section-divider"></div>
+      </div>
+      <p class="contact-tagline reveal">
+        Whether you're a health system wrestling with interoperability, a payer exploring AI, a startup needing a data strategy, or an executive looking for a strategic partner — I'd genuinely love to talk.
+      </p>
+      <div class="contact-cards reveal">
+        <a href="mailto:rakumar25@gmail.com" class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-value">rakumar25@gmail.com</div>
+        </a>
+        <a href="https://www.linkedin.com/in/ravindra-kumar-rk17/" target="_blank" class="contact-card">
+          <div class="contact-card-icon">💼</div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-value">ravindra-kumar-rk17</div>
+        </a>
+        <a href="tel:+13144206670" class="contact-card">
+          <div class="contact-card-icon">📱</div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-value">(314) 420-6670</div>
+        </a>
+      </div>
+      <div class="reveal">
+        <a href="mailto:rakumar25@gmail.com" class="btn btn-primary" style="font-size:1rem; padding:16px 40px;">
+          ✦ Start a Conversation
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <p>Built with ❤️ by Ravindra Kumar · Healthcare Data &amp; AI Leader · Dallas, TX</p>
+</footer>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────────── -->
+<script>
+  /* ── PARTICLE CANVAS ──────────────────────────────────── */
+  (function() {
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const N = 90;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x  = Math.random() * W;
+        this.y  = Math.random() * H;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.r  = Math.random() * 1.8 + 0.4;
+        this.a  = Math.random() * 0.55 + 0.1;
+        const c = ['0,212,255','124,58,237','16,185,129'][Math.floor(Math.random()*3)];
+        this.color = c;
+      }
+      update() {
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > W) this.vx *= -1;
+        if (this.y < 0 || this.y > H) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${this.a})`;
+        ctx.fill();
+      }
+    }
+
+    function init() { particles = Array.from({length:N}, ()=>new Particle()); }
+
+    function drawLines() {
+      for (let i = 0; i < N; i++) {
+        for (let j = i+1; j < N; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 130) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(0,212,255,${0.07*(1-d/130)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0,0,W,H);
+      particles.forEach(p=>{ p.update(); p.draw(); });
+      drawLines();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', ()=>{ resize(); });
+    resize(); init(); loop();
+  })();
+
+  /* ── SCROLL REVEAL ────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* ── COUNTER ANIMATION ────────────────────────────────── */
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!el._start) el._start = timestamp;
+      const progress = Math.min((timestamp - el._start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterEls = document.querySelectorAll('[data-target]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target, parseInt(e.target.dataset.target));
+        cio.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => cio.observe(el));
+
+  /* ── NAV HIGHLIGHT ────────────────────────────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent1)' : '';
+    });
+  });
+</script>
+</body>
+</html>
